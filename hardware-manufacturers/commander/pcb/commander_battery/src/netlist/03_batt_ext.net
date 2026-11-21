@@ -1,0 +1,45 @@
+# Commander battery module (rev B1) - pass-through input for an external battery (the front battery bar).
+#
+# The mainboard has ONE battery port (J40).  Until rev B0 either this module or the external bar could use it.  Now
+# the bar plugs into THIS board (J4, "EXT") and this board stays on J40:
+#
+#   external battery, 5 V -> J4 -> TPS2121 used as an ideal diode (4.5 A, blocks reverse current) -> VBUS -> J3 -> J40
+#
+# - The external 5 V goes STRAIGHT to the port: it is not converted twice and the six cells are not cycled by it.
+# - While it is there the module's own buck steps back to 4.55 V (R25 on sheet batt_power) and idles; the cells are
+#   topped up from VBUS by the boost charger as before (the firmware charges when EXT_ST is high, too).
+# - When the external battery is empty or pulled off, EXT_VBUS falls, the TPS2121 blocks (nothing flows back into
+#   the bar) and the buck carries the port from that instant: first at 4.55 V, back at 4.95 V as EXT_VBUS decays.
+# - The mainboard charging the module (it pushes 5.15-5.2 V into J40) does not reach the bar either: reverse blocking.
+#
+# J4 is a sink only: fixed Rd on both CC lines, no data (the mainboard's port has one USB 2.0 pair and this module's
+# gauge is on it: the bar's own gauge is not visible to the host in this revision).
+SHEET batt_ext
+
+J4 USBC16 A1=GND A12=GND B1=GND B12=GND SH=GND A4=EXT_VBUS A9=EXT_VBUS B4=EXT_VBUS B9=EXT_VBUS
+P J4 A5=EXT_CC1 B5=EXT_CC2
+NC J4 A6 B6 A7 B7 A8 B8
+R60 5.1K EXT_CC1 GND
+R61 5.1K EXT_CC2 GND
+D60 TVS:SMF5.0CA EXT_VBUS GND
+C60 10uF_10V EXT_VBUS GND
+C61 100nF EXT_VBUS GND
+
+# TPS2121, one input used: IN1 = EXT (priority mode: PR1 above 1.06 V and CP2 at ground), IN2 unused
+#   on above EXT_VBUS = 1.06 V * (30k + 10k) / 10k = 4.24 V;  over-voltage lock-out at 1.06 V * 56.4 / 10 = 5.98 V
+#   (the input is 5 V only: a source that goes higher is not let through)
+U8 TPS2121 7=EXT_VBUS 2=GND 1=VBUS 8=VBUS 6=EXT_PR1 3=GND 5=EXT_OV1 4=GND 9=EXT_ST 10=EXT_ILIM 11=EXT_SS 12=GND
+R62 30K_1% EXT_VBUS EXT_PR1
+R63 10K_1% EXT_PR1 GND
+R64 46.4K_1% EXT_VBUS EXT_OV1
+R65 10K_1% EXT_OV1 GND
+# current limit 4.5 A and soft start as on the mainboard's selector (same values, same part)
+R66 22.1K_1% EXT_ILIM GND
+C62 100nF EXT_SS GND
+# status to the microcontroller: high = the port is fed from EXT
+R67 10K VCC3V3 EXT_ST
+# presence of 5 V on the EXT input, as a logic level (3.0 V at 5 V)
+R68 100K EXT_VBUS EXT_DET
+R69 150K EXT_DET GND
+C63 100nF EXT_DET GND
+TP5 TP EXT_VBUS

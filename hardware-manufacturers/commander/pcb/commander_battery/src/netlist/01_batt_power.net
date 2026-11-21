@@ -1,4 +1,4 @@
-# Commander battery module (rev B0) - power path.
+# Commander battery module (rev B1) - power path.
 #
 # Six standard AAA NiMH cells (rechargeable, user-replaceable, sold everywhere; 6S = 7.2 V nominal, 6.0 - 9.4 V) in
 # the tray of the chassis model (Group#56: 3 columns x 2 cells, x 57-93, y 77-166).  The cells sit in a plastic
@@ -60,13 +60,17 @@ C11 22uF_16V VBAT GND
 C12 22uF_16V VBAT GND
 
 # --- 5 V output: buck from the cells to the port (TPS563201, 3 A) ---
-#   VOUT = 0.768 V * (1 + 54.9 / 10) = 4.98 V;  EN: rises past 1.2 V at VBAT = 5.8 V (390k / 100k)
+#   VOUT = 0.768 V * (1 + 53.6 / 10) + 53.6k * (0.768 V - V(EXT_VBUS)) / 680k;  EN: rises past 1.2 V at VBAT = 5.8 V
+#   = 4.95 V with nothing on the EXT port (EXT_VBUS = 0), 4.55 V while an external battery holds EXT_VBUS at 5 V (rev B1,
+#   sheet batt_ext): the buck then idles under the external supply and catches the port at 4.55 V the instant that
+#   supply goes away - no switch-over, as with the mainboard's own 5 V
 C20 10uF_16V VBAT GND
 C21 10uF_16V VBAT GND
 U5 TPS563201 3=VBAT 1=GND 2=OUT_SW 4=OUT_FB 5=OUT_EN 6=OUT_BST
 C22 100nF OUT_BST OUT_SW
 L2 4.7uH_5A OUT_SW VBUS
-R20 54.9K VBUS OUT_FB
+R20 53.6K VBUS OUT_FB
+R25 680K EXT_VBUS OUT_FB
 R21 10K OUT_FB GND
 R22 390K VBAT OUT_EN
 R23 100K OUT_EN GND

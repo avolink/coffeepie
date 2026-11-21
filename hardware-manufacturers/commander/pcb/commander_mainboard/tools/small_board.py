@@ -61,7 +61,9 @@ SPEC = {
         fixed={
             "J3": ("edge", "bottom", 34.0, 0.0),        # USB-C to the mainboard's J40: board y = 88.8 is chassis Y 77.3
             "U2": (34.0, 76.3, 0, "F"),
-            "U5": (16.0, 79.8, 0, "F"), "L2": (24.0, 79.8, 0, "F"),
+            # rev B1: J4 = input for the external battery (pass-through), beside J3 on the same edge; the buck one row up
+            "J4": ("edge", "bottom", 13.0, 0.0), "U8": (23.5, 83.5, 0, "F"),
+            "U5": (16.0, 73.3, 0, "F"), "L2": (24.0, 74.8, 0, "F"),
             "U4": (12.0, 67.8, 0, "F"), "L1": (5.5, 67.8, 0, "F"), "D1": (12.0, 60.8, 0, "F"),
             "U1": (31.0, 56.8, 0, "F"),
             "D50": (44.8, 62.8, 90, "F"), "D51": (44.8, 58.8, 90, "F"), "D52": (44.8, 54.8, 90, "F"), "SW1": (42.0, 44.8, 0, "F"),

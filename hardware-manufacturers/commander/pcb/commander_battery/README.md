@@ -1,4 +1,25 @@
-# Commander battery module (KiCad 10), revision B0
+# Commander battery module (KiCad 10), revision B1
+
+**Rev B1 (2026-11-21, branch `batt-passthrough`, draft): pass-through input for an external battery.** The
+mainboard has one battery port, so until B0 either this module or the front battery bar could be connected. Now the
+bar plugs into this board (new USB-C `J4`, "EXT", beside `J3`) and this board stays on the mainboard's `J40`:
+
+- external 5 V -> `J4` -> TPS2121 `U8` used as an ideal diode (4.5 A, reverse blocking, 6 V lock-out) -> the port.
+  The external energy is not converted twice and does not cycle the six cells.
+- While 5 V is on `J4` the module's own buck steps back from 4.95 V to 4.55 V (`R25` 680 k from `EXT_VBUS` into the
+  feedback node, `R20` now 53.6 k) and idles; it catches the port by itself when the external battery is empty or
+  pulled off. The cells are topped up from the port as before.
+- New firmware inputs: `EXT_ST` (pin 16, P3.3: high = the port is fed from `J4`) and `EXT_DET` (pin 17, P3.4: high =
+  5 V present on `J4`). Charge when either the mainboard or `J4` feeds the port; report the source to the host.
+- `J4` carries no data: the bar's own gauge is not visible to the host in this revision.
+
+Status of the B1 layout: ERC clean, model / schematic / board identical (287 pads); the script left **11 links open**
+(5 ground, 3 x VCC3V3, 2 x VBAT_ADC, CHG_PWM - all short, round the microcontroller) for KiCad. To check before
+anything else: where `J4` sits (board bottom edge, x = 13 mm) against the bar's plug in the chassis model; the
+TPS2121 with IN2 grounded; the 4.55 V step against the mainboard's selector thresholds; the bar's 5 V under load at
+`J4` (it must stay above about 4.7 V, or the buck shares the load).
+
+The text below describes B0 and still holds except where B1 changes it.
 
 The battery of the Commander: **six standard AAA NiMH cells** (rechargeable, user-replaceable, sold everywhere,
 fully recyclable through the usual battery take-back schemes) and the board that manages them. The board is sized

@@ -40,7 +40,7 @@ VARIANT = ("strip" if PRJ.endswith("strip_test") else "kbmcu" if PRJ.endswith("k
            else "barcon" if PRJ.endswith("commander_bar_contacts")
            else "cpuram" if PRJ.endswith("commander_cpu_ram") else "main")
 REV = {"strip": "revT0", "kbmcu": "revK0", "kbd": "revK1", "hat": "revH0", "hub": "revU0",
-       "batt": "revB0", "numpad": "revN0", "touch": "revP0", "tray": "revR0", "bar": "revS0", "barcon": "revS0",
+       "batt": "revB1", "numpad": "revN0", "touch": "revP0", "tray": "revR0", "bar": "revS0", "barcon": "revS0",
        "cpuram": "revC0"}.get(VARIANT, "revA1")
 SMALL = VARIANT in ("batt", "numpad", "touch", "tray", "bar", "barcon")  # two-layer module boards built by tools/small_board.py
 NETDIR = os.path.join(ROOT, "src", "netlist")

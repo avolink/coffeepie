@@ -1,4 +1,4 @@
-# Commander battery module (rev B0) - microcontroller and the port to the mainboard.
+# Commander battery module (rev B1) - microcontroller and the port to the mainboard.
 #
 # STC8H8K64U (the keyboard's chip: one part number, one tool chain), at 3.3 V.  It is the module's gauge and charge
 # controller, and a USB HID "Power Device" (UPS class) towards the mainboard: Linux reads charge, voltage, current
@@ -17,7 +17,9 @@ P U1 8=UCAP 13=USB_MCU_DM 14=USB_MCU_DP 15=BTN_N
 P U1 1=VBAT_ADC 2=ISENSE 3=NTC_EXT 4=VBUS_ADC 5=NTC_BRD 6=ISNS_REF
 # control: charger enable, charge current (PWM6 of PWMB on P2.1), buck off, port role, fuel LEDs
 P U1 21=CHG_EN 22=CHG_PWM 23=OUT_OFF 24=CC_RD 25=CC_RP 26=LED1_K 27=LED2_K 28=LED3_K
-NC U1 7 9 16 17 18 19 20 29 30 31 32
+# external battery (sheet batt_ext): EXT_ST high = the port is fed from the EXT input; EXT_DET high = 5 V on the EXT input
+P U1 16=EXT_ST 17=EXT_DET
+NC U1 7 9 18 19 20 29 30 31 32
 C40 1uF UCAP GND
 C41 100nF VCC3V3 GND
 C42 100nF VCC3V3 GND
