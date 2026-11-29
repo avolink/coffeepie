@@ -1,0 +1,6 @@
+(version 1)
+
+# Copper next to NPTH holes (KiCad treats them as board edges): JLCPCB asks 0.20 mm (NPTH to track), 2026-11-25.
+(rule "NPTH holes, JLC 0.20"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint edge_clearance (min 0.2mm)))

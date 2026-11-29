@@ -1,0 +1,96 @@
+{
+ "window": [
+  44.5,
+  50.0,
+  70.3,
+  68.6
+ ],
+ "grid": 0.025,
+ "layers": [
+  "F.Cu",
+  "In2.Cu",
+  "In3.Cu",
+  "In4.Cu",
+  "B.Cu"
+ ],
+ "lcost": [
+  1.0,
+  1.5,
+  1.5,
+  1.5,
+  1.0
+ ],
+ "nets": [
+  "PHY_MDI._[PN]",
+  "TR._48V",
+  "BS.?",
+  "CHASSIS"
+ ],
+ "exclude": [],
+ "classes": [
+  {
+   "name": "primary",
+   "nets": [
+    "TR._48V"
+   ],
+   "w": 0.25,
+   "via": [
+    0.5,
+    0.25
+   ],
+   "cl": 0.2,
+   "primary": true
+  },
+  {
+   "name": "line",
+   "nets": [
+    "PHY_MDI._[PN]",
+    "BS.?"
+   ],
+   "w": 0.11,
+   "via": [
+    0.4,
+    0.2
+   ],
+   "cl": 0.15,
+   "primary": true
+  },
+  {
+   "name": "chassis",
+   "nets": [
+    "CHASSIS"
+   ],
+   "w": 0.2,
+   "via": [
+    0.45,
+    0.2
+   ],
+   "cl": 0.15
+  },
+  {
+   "name": "rest",
+   "nets": [
+    ".*"
+   ],
+   "w": 0.09,
+   "via": [
+    0.25,
+    0.15
+   ],
+   "cl": 0.09
+  }
+ ],
+ "isolation": {
+  "nets": [
+   "POE_(?!SEC$|SNUB$).*",
+   "TR._48V",
+   "PHY_MDI._[PN]",
+   "BS.?"
+  ],
+  "gap": 2.0
+ },
+ "iters": 40,
+ "repair": 30,
+ "pres_growth": 1.3,
+ "report": "build/head_report.json"
+}

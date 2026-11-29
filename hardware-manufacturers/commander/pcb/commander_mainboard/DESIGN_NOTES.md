@@ -770,7 +770,11 @@ designators in Radxa's drawings, so their positions are estimates.
 - eMMC wiring follows the usual RK356x pattern but is not on the 3E schematic; check it against Rockchip's hardware guide.
 - USB5744 has no SPI flash and runs on ROM defaults (its SMBus links R606/R607 to I2C3 are DNP); USB2517 uses CFG_SEL = 110 with strap options off. Changing either configuration means rework.
 - The RK817 audio codec is powered but unused.
-- **Cost against the 25 USD target.** `fabrication/estimated-cost.csv` (from `tools/make_cost_estimate.py`) prices every
+- **Cost, 2026-11-24: see `fabrication/COST.md`.** JLCPCB quotes of the three boards as built today (12-layer
+  mainboard, hub, RP2040 keyboard) at 5 to 10,000 units: about 233 / 155 / 80 / 69 / 65 USD per mainboard at
+  5 / 10 / 100 / 1,000 / 10,000, and about 92 USD for a set of three boards at 10,000. The paragraph below is the
+  older budget of 2026-11-13 for the 6-layer board and is superseded.
+- **Cost against the 25 USD target (2026-11-13, superseded).** `fabrication/estimated-cost.csv` (from `tools/make_cost_estimate.py`) prices every
   BOM line for 5 to 100,000 boards with the stock found at LCSC / JLCPCB and elsewhere. Components alone come to about
   72 USD at 100 boards and 47 USD at 100,000; with board, assembly and test about 96 and 57 USD. SoC, memory and eMMC are
   about 19 USD of that at 100 boards. It is a budget built from price snapshots, not a quotation.

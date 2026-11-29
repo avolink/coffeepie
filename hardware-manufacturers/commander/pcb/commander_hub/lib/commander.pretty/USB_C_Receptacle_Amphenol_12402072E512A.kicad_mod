@@ -38,7 +38,7 @@
   (pad "SH" thru_hole oval (at -6.2500 5.4500) (size 1.350 2.300) (drill oval 0.750 1.700) (layers "*.Cu" "*.Mask"))
   (pad "SH" thru_hole oval (at -6.2500 2.7500) (size 1.350 2.300) (drill oval 0.750 1.700) (layers "*.Cu" "*.Mask"))
   (pad "" np_thru_hole circle (at 4.2500 8.6000) (size 0.850 0.850) (drill 0.850) (layers "*.Cu" "*.Mask"))
-  (pad "" np_thru_hole oval (at -4.2500 8.6000) (size 1.150 0.850) (drill oval 1.150 0.850) (layers "*.Cu" "*.Mask"))
+  (pad "" np_thru_hole oval (at -4.2500 8.6000) (size 1.150 1.000) (drill oval 1.150 1.000) (layers "*.Cu" "*.Mask"))
   (fp_line (start -4.7100 0.0000) (end -4.7100 6.6000) (stroke (width 0.10) (type solid)) (layer "User.1"))
   (fp_arc (start -4.7100 6.6000) (mid -5.2100 7.1000) (end -4.7100 7.6000) (stroke (width 0.10) (type solid)) (layer "User.1"))
   (fp_line (start -4.7100 7.6000) (end 4.7100 7.6000) (stroke (width 0.10) (type solid)) (layer "User.1"))

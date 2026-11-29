@@ -19,9 +19,7 @@ qty,value,footprint,description,populate,origin,references,lcsc
 1,2.2uF,C_0402_1005Metric,,,Radxa ZERO 3E V1.2,C343,
 2,22pF,C_0402_1005Metric,,,Radxa ZERO 3E V1.2,C347 C349,
 1,4.7nF_2kV,C_1808_4520Metric,,,Commander,C400,
-2,2.2uF,C_0402_1005Metric,,,Commander,C401 C403,
-11,100nF,C_0402_1005Metric,,,Commander,C402 C404 C406 C502 C517 C801 C802 C806 C807 C811 C815,
-2,1uF,C_0402_1005Metric,,,Commander,C405 C803,
+9,100nF,C_0402_1005Metric,,,Commander,C406 C502 C517 C801 C802 C806 C807 C811 C815,
 1,100nF_100V,C_0805_2012Metric,,,Commander,C501,
 2,1nF,C_0402_1005Metric,,,Commander,C503 C510,
 1,22uF_100V_ALU,CP_Elec_6.3x7.7,,,Commander,C504,
@@ -34,6 +32,8 @@ qty,value,footprint,description,populate,origin,references,lcsc
 2,22uF,C_0805_2012Metric,,,Commander,C515 C814,
 1,10nF_100V,C_0805_2012Metric,,,Commander,C516,
 1,2.2nF_2kV_Y,C_1808_4520Metric,,,Commander,C518,
+4,10nF_100V_0402,C_0402_1005Metric,,,Radxa ZERO 3E V1.2,C651 C652 C653 C654,
+1,1uF,C_0402_1005Metric,,,Commander,C803,
 2,220pF,C_0402_1005Metric,,,Commander,C804 C805,
 1,10uF,C_0603_1608Metric,,,Commander,C812,
 1,4.7uF,C_0603_1608Metric,,,Commander,C813,
@@ -48,11 +48,11 @@ qty,value,footprint,description,populate,origin,references,lcsc
 1,ES1D,D_SOD-123,diode,,Commander,D42,
 1,SMF5.0CA,D_SOD-123F,"TVS, bidirectional",,Commander,D80,
 1,AZ5825-01F,D_0402_1005Metric,"TVS, bidirectional",,Radxa ZERO 3E V1.2,ED6,
-1,PTC:500mA,Fuse_1206_3216Metric,,,Radxa ZERO 3E V1.2,F1,
+1,PTC:750mA,Fuse_1206_3216Metric,,,Radxa ZERO 3E V1.2,F1,
 1,FB120R,L_0603_1608Metric,,,Radxa ZERO 3E V1.2,FB9,
 2,USBC16,USB_C_Receptacle_HRO_TYPE-C-31-M-12,"USB-C receptacle, USB 2.0, 16-pin (HOAUC HYCW498-USBC16-735B, or HRO TYPE-C-31-M-12)",,Radxa ZERO 3E V1.2,J2 J20,C42400252
 1,HDMI_MICRO_D,HDMI_Micro-D_Molex_46765-2xxx,micro HDMI (type D) receptacle,,Radxa ZERO 3E V1.2,J10,
-1,RJ45_8P,RJ45_HR6042S_8P8C_LowProfile,"RJ45 8P8C, no magnetics, low profile (Radxa: HanRun HR6042S-1188N15B-1R)",,Radxa ZERO 3E V1.2,J12,
+1,RJ45_8P,RJ45_HCTL_HC-RJ45-055-4_Sunk,"RJ45 8P8C, no magnetics, sunk, shielded, on the bottom face (HCTL HC-RJ45-055-4, LCSC C3000211)",,Radxa ZERO 3E V1.2,J12,C3000211
 1,JST_SH4_UART,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,"JST-SH 4-pin 1.0 mm, horizontal, 2.95 mm tall (debug UART)",,Commander,J21,
 1,JST_SH2_PWR,JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,"JST-SH 2-pin 1.0 mm, horizontal, 2.95 mm tall: the keyboard's power key (1 power key, 2 GND), the same part on the keyboard (J202) and the mainboard (J22)",,Radxa ZERO 3E V1.2,J22,
 1,USBC16,USB_C_Receptacle_HRO_TYPE-C-31-M-12,"USB-C receptacle, USB 2.0, 16-pin (HOAUC HYCW498-USBC16-735B, or HRO TYPE-C-31-M-12)",,Commander,J40,C42400252
@@ -103,13 +103,12 @@ qty,value,footprint,description,populate,origin,references,lcsc
 1,47K_1%,R_0201_0603Metric,,,Radxa ZERO 3E V1.2,R142,
 1,120K_1%,R_0201_0603Metric,,,Radxa ZERO 3E V1.2,R149,
 1,1M,R_0402_1005Metric,,,Commander,R400,
-2,22R,R_0402_1005Metric,,,Commander,R401 R505,
-6,10K,R_0402_1005Metric,,,Commander,R402 R403 R405 R507 R805 R818,
-1,47K,R_0402_1005Metric,,,Commander,R404,
+4,10K,R_0402_1005Metric,,,Commander,R405 R507 R805 R818,
 1,24.9K_1%,R_0402_1005Metric,,,Commander,R501,
 1,63.4R_1%,R_0402_1005Metric,,,Commander,R502,
 1,75K_1%,R_0402_1005Metric,,,Commander,R503,
 2,2K,R_0402_1005Metric,,,Commander,R504 R516,
+1,22R,R_0402_1005Metric,,,Commander,R505,
 2,10R,R_0402_1005Metric,,,Commander,R506 R510,
 1,0.15R_1%_1W,R_2512_6332Metric,,,Commander,R508,
 2,1K,R_0402_1005Metric,,,Commander,R509 R513,
@@ -134,7 +133,6 @@ qty,value,footprint,description,populate,origin,references,lcsc
 1,LPDDR4_200,BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm,"LPDDR4 SDRAM 200-ball FBGA, 1 GB (8 Gb, x32 dual channel): Samsung K4F8E3S4HD-MGCL",,Radxa ZERO 3E V1.2,U10,C2920231
 1,UM3204H,WLCSP-12_3x4_P0.5mm,"Union UM3204H 4-ch level shifter (HDMI DDC/CEC), WLCSP-12",,Radxa ZERO 3E V1.2,U15,
 2,TPD4E05U06,USON-10_2.5x1.0mm_P0.5mm,"TI TPD4E05U06 4-ch ESD, flow-through",,Radxa ZERO 3E V1.2,U16 U17,C2827646
-1,EMMC153,LFBGA-153_11.5x13mm_Layout14x14_P0.5mm,"eMMC 5.1 153-ball, 8 GB: Samsung KLM8G1GETF-B041",,Commander,U20,C499918
 1,AT24C02,SOT-23-5,"I2C EEPROM 2 kbit (AT24C02 / AT24CS02), SOT-23-5",,Commander,U21,
 1,TPS23754,HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm,"TI TPS23754 PoE PD + DC/DC controller, HTSSOP-20",,Commander,U30,C181651
 1,TLP291,SOP-4_4.4x2.6mm_P1.27mm,"optocoupler, 4-pin mini-flat SOP, 2.1 mm tall, 5 mm creepage (TLP291 / EL3H7 / LTV-217)",,Commander,U31,
