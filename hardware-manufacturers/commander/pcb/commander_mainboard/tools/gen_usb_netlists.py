@@ -254,8 +254,81 @@ if MAIN:
     print("wrote 34_hub_link.net (the hub sheets are on the hub board now: ../commander_hub)")
     sys.exit(0)
 
+# ---- pair order on the hub board (2026-11-25) ----
+# On the hub's placement many differential pairs arrive at one end in mirrored order (P left of N at one end, right of
+# it at the other), which forces a crossover with extra vias.  Two kinds of fix, both electrically sound:
+#   free  - swap the two series capacitors of a pair, or use the other channel of a symmetric ESD array
+#           (TPD4E05U06 channels 1/10 <-> 2/9, USBLC6-2SC6 I/O1 1/6 <-> I/O2 3/4): no change to what the pair carries;
+#   invert - swap P and N of a SuperSpeed lane at one chip or connector.  USB 3 receivers must detect and correct lane
+#           polarity (USB 3.2 spec, lane polarity inversion), so this is allowed for SuperSpeed lanes only - never for
+#           USB 2 D+/D-.  Each lane is inverted at most once.
+# Found with scratchpad cross_need.py on the hub board of 2026-11-25; check again after any placement change.
+PAIR_SWAPS = [
+    ("pins", "U40", [("3", "4")], "invert TX lane, port 1 (hub pins)"),
+    ("parts", "C651", "C652", "free: port 2 TX series capacitors"),
+    ("pins", "U1031", [("6", "7"), ("9", "10")], "invert TX and RX lanes, port 3 (mux, hub side)"),
+    ("pins", "U1041", [("6", "7"), ("9", "10")], "invert TX and RX lanes, port 4 (mux, hub side)"),
+    ("parts", "C1011", "C1012", "free: port 1 RX2 series capacitors"),
+    ("parts", "C1021", "C1022", "free: port 2 RX2 series capacitors"),
+    ("parts", "C1031", "C1032", "free: port 3 RX2 series capacitors"),
+    ("parts", "C1041", "C1042", "free: port 4 RX2 series capacitors"),
+    ("pins", "J31", [("A2", "A3")], "invert SSTX1 lane, port 1 (connector)"),
+    ("pins", "J33", [("A2", "A3")], "invert SSTX1 lane, port 3 (connector)"),
+    ("pins", "J34", [("A2", "A3")], "invert SSTX1 lane, port 4 (connector)"),
+    ("pins", "J32", [("B2", "B3")], "invert SSTX2 lane, port 2 (connector)"),
+    ("pins", "U651", [("1", "2"), ("10", "9")], "free: ESD channel, port 2 SSTX1"),
+    ("pins", "U1012", [("1", "2"), ("10", "9")], "free: ESD channel, port 1 SSTX2"),
+    ("pins", "U1032", [("1", "2"), ("10", "9")], "free: ESD channel, port 3 SSTX2"),
+    ("pins", "U1042", [("1", "2"), ("10", "9")], "free: ESD channel, port 4 SSTX2"),
+    ("pins", "U40", [("47", "48"), ("50", "51")], "invert upstream TX and RX lanes (hub pins)"),
+    ("pins", "U752", [("1", "3"), ("6", "4")], "free: ESD channel, port 5 USB 2"),
+    ("pins", "U762", [("1", "3"), ("6", "4")], "free: ESD channel, port 6 USB 2"),
+    ("pins", "U772", [("1", "3"), ("6", "4")], "free: ESD channel, port 7 USB 2"),
+    ("pins", "U782", [("1", "3"), ("6", "4")], "free: ESD channel, port 8 USB 2"),
+    ("pins", "U792", [("1", "3"), ("6", "4")], "free: ESD channel, port 9 USB 2"),
+]
+
+
+def pair_order(text):
+    lines = text.split("\n")
+    for sw in PAIR_SWAPS:
+        if sw[0] == "parts":
+            a, c = sw[1], sw[2]
+            ia = [i for i, ln in enumerate(lines) if ln.split()[:1] == [a]]
+            ic = [i for i, ln in enumerate(lines) if ln.split()[:1] == [c]]
+            assert len(ia) == 1 and len(ic) == 1, sw
+            ta, tc = lines[ia[0]].split(), lines[ic[0]].split()
+            assert len(ta) == 4 and len(tc) == 4 and ta[1] == tc[1], sw      # two-pin parts of the same value
+            lines[ia[0]] = " ".join(ta[:2] + tc[2:])
+            lines[ic[0]] = " ".join(tc[:2] + ta[2:])
+            continue
+        ref, pairs_ = sw[1], sw[2]
+        idx = [i for i, ln in enumerate(lines) if ln.split()[:1] == [ref] or ln.split()[:2] == ["P", ref]]
+        pin_net = {}
+        for i in idx:
+            for tok in lines[i].split():
+                if "=" in tok:
+                    p, n = tok.split("=", 1)
+                    pin_net[p] = n
+        new = dict(pin_net)
+        for p, q in pairs_:
+            assert p in pin_net and q in pin_net, sw
+            new[p], new[q] = pin_net[q], pin_net[p]
+        for i in idx:
+            lines[i] = " ".join(("%s=%s" % (tok.split("=", 1)[0], new[tok.split("=", 1)[0]]) if "=" in tok else tok) for tok in lines[i].split())
+    return "\n".join(lines)
+
+
+usb3_text = USB3 + "".join(ss_bay(k) for k in range(1, 5)) + "\n"
+usb2_text = USB2 + KEYBOARD + "".join(hs_bay(k) for k in range(5, 10)) + "\n"
+# Off by default: the routed hub board (2026-11-21 routing, loosely coupled pairs, skew-tuned 2026-11-26) uses the
+# plain pin order.  Set CP_PAIR_SWAPS=1 when the pairs are laid again as tightly coupled pairs - the board's copper of
+# the swapped nets has to be routed anew then (scratchpad apply_model_nets.py shows which).
+if HUB and os.environ.get("CP_PAIR_SWAPS") == "1":
+    both = pair_order(usb3_text + "\x00" + usb2_text)
+    usb3_text, usb2_text = both.split("\x00")
 with open(os.path.join(OUT, "31_usb3_hub.net"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(USB3 + "".join(ss_bay(k) for k in range(1, 5)) + "\n")
+    f.write(usb3_text)
 with open(os.path.join(OUT, "32_usb2_hub.net"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(USB2 + KEYBOARD + "".join(hs_bay(k) for k in range(5, 10)) + "\n")
+    f.write(usb2_text)
 print("wrote 31_usb3_hub.net, 32_usb2_hub.net")

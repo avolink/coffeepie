@@ -1969,9 +1969,16 @@ def run_rip(src, dst, cfg):
     def held(q):
         return any(h[0] <= q[0] <= h[2] and h[1] <= q[1] <= h[3] for h in hold)
     gone, cuts = [], 0
+    only = rip.get("layers")                    # e.g. ["B.Cu"]: tracks of these layers only ...
+    with_vias = rip.get("vias", True)           # ... and the vias as well, or not
     for t in list(board.GetTracks()):
         n = t.GetNetname()
         if not any(r.fullmatch(n) for r in want) or any(r.fullmatch(n) for r in keep):
+            continue
+        if t.GetClass() == "PCB_VIA":
+            if not with_vias:
+                continue
+        elif only is not None and names.get(int(t.GetLayer())) not in only:
             continue
         if t.GetClass() == "PCB_VIA":
             if held((ToMM(t.GetPosition().x), ToMM(t.GetPosition().y))):
@@ -2001,6 +2008,12 @@ def run_rip(src, dst, cfg):
             else:
                 c = cut(b, a)
                 t.SetEnd(VECTOR2I(FromMM(c[0]), FromMM(c[1])))
+            # the piece cut off inside the box belongs to what was taken out (without it the saved copper, laid
+            # back, ends short of the border and the net is open there)
+            q = a if ia else b
+            if math.hypot(q[0] - c[0], q[1] - c[1]) > 1e-6:
+                saved.setdefault(n, {"complete": False, "items": []})["items"].append(
+                    ["trk", q[0], q[1], c[0], c[1], ToMM(t.GetWidth()), names[int(t.GetLayer())]])
             cuts += 1
     if rip.get("save"):
         with open(rip["save"], "w", encoding="utf-8") as f:

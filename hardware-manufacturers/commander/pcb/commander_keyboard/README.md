@@ -8,7 +8,9 @@ keyboard runs **QMK and VIA** as they are (`firmware/qmk/`, see *Firmware* below
 (2026-11-15, needed a firmware of its own) and the ATmega32U4 of the Arduino (2026-11-14); both boards are in git
 history.
 
-**Status (2026-11-19, RP2040 rebuild): 3 connections still open - finish them by hand in KiCad before ordering.**
+**Status 2026-11-28: every connection is made - KiCad DRC on the board as saved: 0 violations, 0 unconnected; the
+prototype package is `fabrication/gerber/commander_keyboard_revK1_PROTOTYPE`. See `../PRODUCTION_READINESS.md`,
+section 4. The table below is the state of 2026-11-19 (RP2040 rebuild, 3 connections open then), kept as history.**
 
 | Check | Result |
 |---|---|

@@ -13,7 +13,7 @@ sketch's height (170.05 mm) is not kept: the keyboard would lie 18 mm over the h
 get the prefix "HUB_", keyboard ones "KB_", so that nothing is shared between boards (no ratsnest between them).
 
 FOR LOOKING AT AND FOR FIT CHECKS ONLY.  The boards are made separately, each from its own project and Gerber
-package (commander/fabrication/gerber/): mainboard 6 layers 1.2 mm, hub 6 layers 0.8 mm (M.2 card), keyboard
+package (commander/fabrication/gerber/): mainboard 12 layers 1.2 mm, hub 6 layers 0.8 mm (M.2 card), keyboard
 2 layers 1.6 mm.  Three thicknesses cannot share a panel: ordered together they are three designs in one order.
 """
 import os
@@ -25,8 +25,9 @@ from pcbnew import FromMM, ToMM, VECTOR2I
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PCB = os.path.normpath(os.path.join(HERE, "..", ".."))
-MAIN = os.path.join(PCB, "commander_mainboard", "commander_mainboard.kicad_pcb")
-HUB = os.path.join(PCB, "commander_hub", "commander_hub.kicad_pcb")
+# CP_MAIN_PCB / CP_HUB_PCB / CP_KBD_PCB: take a board from another file (e.g. a candidate in the project's build/)
+MAIN = os.environ.get("CP_MAIN_PCB") or os.path.join(PCB, "commander_mainboard", "commander_mainboard.kicad_pcb")
+HUB = os.environ.get("CP_HUB_PCB") or os.path.join(PCB, "commander_hub", "commander_hub.kicad_pcb")
 KBD =os.environ.get("CP_KBD_PCB") or os.path.join(PCB, "commander_keyboard", "commander_keyboard.kicad_pcb")
 OUT_DIR = os.path.join(PCB, "commander_assembly")
 OUT = os.environ.get("CP_ASSEMBLY_OUT") or os.path.join(OUT_DIR, "commander_assembly.kicad_pcb")
@@ -155,6 +156,9 @@ def main():
     mb = pcbnew.LoadBoard(MAIN)
     hb = pcbnew.LoadBoard(HUB)
     kb = pcbnew.LoadBoard(KBD)
+    layers_main = mb.GetCopperLayerCount()
+    for name, path in (("mainboard", MAIN), ("hub", HUB), ("keyboard", KBD)):
+        print("%-9s from %s" % (name, path))
     mx0, my0, mx1, my1 = outline_bbox(mb)
     hx0, hy0, hx1, hy1 = outline_bbox(hb)
     kx0, ky0, kx1, ky1 = outline_bbox(kb)
@@ -171,7 +175,8 @@ def main():
     nfp, ntr, nz, nd = merge(mb, kb, "KB_", off)
     note = pcbnew.PCB_TEXT(mb)
     note.SetText("VIEW / FIT CHECK ONLY - each board is made from its own project (pcb/commander_*):\n"
-                 "mainboard 6 layers 1.2 mm, hub 6 layers 0.8 mm, keyboard 2 layers 1.6 mm;\n"
+                 "mainboard %d layers 1.2 mm, hub %d layers 0.8 mm, keyboard %d layers 1.6 mm;\n"
+                 % (layers_main, hb.GetCopperLayerCount(), kb.GetCopperLayerCount()) +
                  "battery, numpad, touchpad 2 layers 1.6 mm, tray 2 layers 0.8 mm, bar BMS 4 layers 1.6 mm, bar contacts 1.0 mm")
     note.SetLayer(pcbnew.Cmts_User)
     note.SetTextSize(VECTOR2I(FromMM(3), FromMM(3)))

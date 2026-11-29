@@ -272,7 +272,7 @@ MPN = {
     "M2_SOCKET_M": ("LOTES", "APCI0107-P001A", "M.2 Key M, H4.2"),
     "PLN060-ER20A05S": ("Bourns", "PLN060-ER20A05S", ""),
     "GB020G00": ("(Radxa's part; see LCSC listing)", "GB020G00", "LAN transformer 1:1 with centre taps"),
-    "RJ45_8P": ("HanRun", "HR6042S-1188N15B-1R", ""),
+    "RJ45_8P": ("HCTL", "HC-RJ45-055-4", "sunk, shielded, mounted on the bottom face; LCSC C3000211"),
     "HDMI_MICRO_D": ("Molex", "46765-2xxx (see footprint)", "micro HDMI type D receptacle"),
     "MICROSD": ("Molex", "104031-0811", ""),
     "USBC16": ("HOAUC", "HYCW498-USBC16-735B", "alternative: HRO TYPE-C-31-M-12"),

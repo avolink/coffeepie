@@ -73,7 +73,7 @@ FP_L0402 = "Inductor_SMD:L_0402_1005Metric"
 def footprint_for_two_pin(kind, value):
     """Package choice for R / C / L / FB by value (first-pass, cost-oriented: 0402 wherever possible)."""
     v = value.upper()
-    for size, lib in (("_0603", "0603_1608Metric"), ("_0805", "0805_2012Metric"), ("_1206", "1206_3216Metric")):
+    for size, lib in (("_0402", "0402_1005Metric"), ("_0603", "0603_1608Metric"), ("_0805", "0805_2012Metric"), ("_1206", "1206_3216Metric")):
         if v.endswith(size) and kind in ("R", "C"):         # an explicit size in the value wins (the keyboard is 0805 / 0603)
             return ("Resistor_SMD:R_" if kind == "R" else "Capacitor_SMD:C_") + lib
     if kind == "R":
@@ -160,7 +160,7 @@ PARTS = {
     "HDMI_MICRO_D": dict(fp="Connector_Video:HDMI_Micro-D_Molex_46765-2xxx", desc="micro HDMI (type D) receptacle", padmap={"SH": ["SH"]},
                          pins=named("1:HPD 2:UTILITY 3:D2+ 4:D2_SH 5:D2- 6:D1+ 7:D1_SH 8:D1- 9:D0+ 10:D0_SH 11:D0- 12:CK+ 13:CK_SH 14:CK- "
                                     "15:CEC 16:GND 17:SCL 18:SDA 19:+5V SH:SHIELD")),
-    "RJ45_8P": dict(fp="commander:RJ45_HR6042S_8P8C_LowProfile", desc="RJ45 8P8C, no magnetics, low profile (Radxa: HanRun HR6042S-1188N15B-1R)",
+    "RJ45_8P": dict(fp="commander:RJ45_HCTL_HC-RJ45-055-4_Sunk", desc="RJ45 8P8C, no magnetics, sunk, shielded, on the bottom face (HCTL HC-RJ45-055-4, LCSC C3000211)",
                     padmap={"SH": ["SH"]}, pins=named("1:TX+ 2:TX- 3:RX+ 4:TN1 5:TN2 6:RX- 7:RN1 8:RN2 SH:SHIELD")),
     "MICROSD": dict(fp="Connector_Card:microSD_HC_Molex_104031-0811", desc="microSD push-push socket",
                     padmap={"CD": ["9"], "SH": ["SH", "10"]},
@@ -385,7 +385,7 @@ LCSC = {
     "RK3566": "C2943786", "RK817": "C5179490", "RK860": "C19188628", "RTL8211F": "C187932", "TPS23754": "C181651",
     "TPS2121": "C485916", "FUSB302B": "C132291", "XFMR_FLYBACK": "C24570980", "USB5744": "C633621", "USB2517": "C1521556",
     "HD3SS3220": "C701817", "TPD4E05U06": "C2827646", "USBLC6-2SC6": "C2827654", "PWRSW": "C3001659",   # AP22804AW5-7
-    "BUCK_SOT235": "C141836",                                                                           # TLV62569DBVR
+    "RJ45_8P": "C3000211", "BUCK_SOT235": "C141836",                                                                           # TLV62569DBVR
 }
 for _k, _v in LCSC.items():
     if _k in PARTS:
