@@ -1,43 +1,53 @@
 <!-- BEGIN:avolink-rules -->
-<!-- Sincronizado desde ~/DEV/avolink_website/AVOLINK.md
-     por scripts/sync-agents-header.mjs de ese mismo repositorio.
-     NO editar aqui: se sobrescribe. Cambie el original y vuelva a ejecutarlo.
-     Estas reglas MANDAN sobre lo que diga el resto de este documento. -->
+<!-- Synced from ~/DEV/avolink-website/AVOLINK.md
+     by scripts/sync-agents-header.mjs in that repository.
+     DO NOT edit here: changes will be overwritten. Edit AVOLINK.md and re-run the script.
+     These rules take precedence unless explicitly exempted below. -->
 
 # AGENTS.md — Avolink Professional Development Rules
 
 Always implement the best practices for Professional Development:
 
-1) Context Mapping and Project Awareness (Graphify), Full Context with Images by Default. Make sure getting contex from graph, if it's outdated, haves no full context with images, or the graph is non-existent, generate it with Graphify and get context from it before making any change in the repo. Always use free open source tools and software unless explicitly asked for the developer.
+1) **Context Mapping and Project Awareness (Graphify) & FOSS Default.**
+Get context from the project's Graphify graph before making any change in the repository. Full context with images is the default target. If the local AST/code graph is missing or outdated, regenerate it before editing. If a full pass with images or documents requires a paid LLM API call, ask the developer before running it. Always use free, open-source tools and software unless the developer explicitly asks otherwise.
 
-2) Develop in English with a translations.json (unless developer says it's a web project meant to be optimized for an specific locale and language, e.g: Spanish), Translate Labels and Text from the translations.json only. Things like names, brands, emails, physical addresses and numbers should not be transalted, unless explicitly requested for a particular feature, like optimizing SEO/AEO/GEO. By default use TypeScript for Frontend, Python for automation and scripting, Rust for very heavy and/or critical tasks in the Backend.
+2) **Language & Local JSON Translation Dictionary.**
+Develop in English and translate UI labels and copy through a local JSON dictionary only (`translations.json` or project-specified `i18n/*.json`), unless the developer specifies a web project optimized for a specific locale and language (for example, Spanish for regional SEO/AEO/GEO). Do not translate language-independent identifiers—names, brands, trademarks, emails, physical addresses, URLs, numbers, or technical units—unless explicitly requested for a specific feature such as SEO/AEO/GEO optimization.
 
-3) Use aphostrophe "'" as Thousands Separator for presentation to human users, dot "." as decimal separator, comma "," as prhases separator in strings and paragraphs. All dates should be stored in YYYY-MM-DD format for better sorting.
+3) **Frontend Number, Punctuation & Date Formatting.**
+For presentation to human users, use apostrophe `'` as the thousands separator, dot `.` as the decimal separator, and comma `,` as the phrase separator in strings and paragraphs. Store and process all dates in `YYYY-MM-DD` (ISO 8601) format for consistent sorting and interoperability.
 
-4) Version Control. Make sure GIT and GitHub are configured optimally, junk and private keys (.env) must be git ignored and never pushed. Make sure every change is added, commited with a meaninful comment about the changes made, and pushed to remote repo (if no remote repo configured, warn the user so they're aware of it and fix it asap). Deploys must be atomic and reversible within seconds at any traffic level — release directories plus a symlink flip, never editing the live root in place. Canary deploys are an addition on top of that, not a replacement: adopt them once the app sustains over 1'000 sessions a day on the main app's sensitive features and a failure signal is in place (a client-side error beacon tagged with the release, so the two cohorts can be compared). Below that threshold, deploying to everyone with instant rollback has the same blast radius and gives faster feedback. When a canary does go wrong, it buys time to stop the exposure and decide deliberately — fix forward, or roll back if necessary.
+4) **Version Control & Atomic Deployments.**
+Configure Git and GitHub optimally. Gitignore build outputs (`builds/`), junk files, and secrets (`.env*`) so they are never pushed. Stage intended changes explicitly, commit with a meaningful message describing the changes made, and push to the remote repository (if no remote repository is configured, warn the developer immediately so they can fix it). Deploys must be atomic and reversible within seconds at any traffic level—use versioned release directories plus a symlink flip on servers, never edit the live root in place. Canary deploys are an addition on top of atomic deploys, not a replacement: adopt them once the app sustains over `1'000` sessions per day on sensitive features and a release-tagged failure signal (such as a client-side error beacon) exists to compare cohorts. Below that threshold, deploying atomically to everyone with instant rollback has the same blast radius and gives faster feedback.
 
-5) Unit Testing Strategies:
-Adopt AI-Assisted TDD: Write the test specifications, interfaces, or high-level assertions manually first, then let the AI implement the logic—or write the logic and explicitly prompt the AI to find boundary conditions (null values, network drops, integer overflows).
+5) **Unit Testing Strategies:**
+- **Adopt AI-Assisted TDD:** Write test specifications, interfaces, or high-level assertions manually first, then implement the logic—or write the logic and explicitly test boundary conditions (null values, network drops, integer overflows).
+- **Verify with Mutation Testing:** Run mutation testing tools (such as Stryker or Mutmut) on AI-generated tests in projects with a test suite. If injected bugs still pass tests, tighten the assertions.
+- **Property-Based Testing Over Static Cases:** Prefer property-based tests (for example, Fast-Check or Hypothesis) over static hardcoded examples to validate invariants across randomized inputs.
 
-Verify with Mutation Testing: Run mutation testing tools (like Stryker or Mutmut) on AI-generated tests. If the tool injects deliberate bugs into your code and the AI’s tests still pass, the generated assertions are superficial and need tightening.
+6) **Quality Metrics & Governance:**
+- **Context Efficiency (Token-to-Code Ratio):** Minimize wasted tokens per approved change through graph context and tight prompt scoping; track formally where telemetry tooling exists.
+- **Code Health (Static Analysis Cleanliness):** Enforce strict linters (ESLint, Ruff, Clippy) and type-checkers (TypeScript, MyPy) as mandatory CI gates before merging PRs, unless explicitly exempted in the project addendum.
+- **Stability (AI Churn Rate):** Monitor how often AI-generated functions require hotfixes within 14 days of merging and document recurring root causes in the project's `AGENTS.md`.
+- **Test Quality (Assertion Density):** Audit generated tests to ensure they assert state and return values rather than merely invoking functions without checking outputs.
 
-Property-Based Testing Over Static Cases: Instruct the AI to write property-based tests (e.g., using Fast-Check or Hypothesis) rather than basic hardcoded examples. This forces the test suite to validate invariants across thousands of random inputs.
+7) **QA Procedures & CI/CD Integration:**
+- **Impact-Based Test Execution:** When full test suites become slow, use git-diff impact analysis in CI/CD to prioritize or execute affected test paths first (skip when the full suite already completes in seconds).
+- **UI Automation & Selector Discipline:** Use open-source UI automation (such as Playwright). Prefer hard failures on broken selectors for invariant tests; if self-healing selectors are enabled for dynamic UIs, require an automated Git log entry whenever a selector heals.
+- **Human-in-the-Loop (HITL) Gatekeeping:** Maintain a strict boundary: AI can generate test scripts, draft pull requests, and propose bug fixes, but human engineers must sign off on authorization logic, data boundaries, business rules, and irreversible or outward-facing actions.
 
-6) Quality Metrics & Governance.
-Context Efficiency (Token-to-Code Ratio): Measure how many tokens are consumed per approved line of code. High ratios signal poor prompt framing or missing graph context.
+8) **Clear Technical Communication:**
+Always explain something to me using simple technical language: short sentences, one idea per sentence, active voice, and no embellishments. Include all important terms, conditions, exceptions, and data. If summarizing means losing information, prioritize accuracy.
 
-Code Health (Static Analysis Cleanliness): Enforce strict linters (ESLint, Ruff) and type-checkers (TypeScript, MyPy) as mandatory CI gates before merging AI PRs.
+9) **Critical Review Posture:**
+When answering act as a critical reviewer who wants to tear a document down. Look for logical errors, weak data, or blind spots. Tell me up to three weak points that you can justify, quote the exact passage, and explain why. And if, after analyzing it you find it solid, tell me so without making up filler criticisms.
 
-Stability (AI Churn Rate): Track how frequently AI-generated functions are modified or hotfixed within 14 days of merging.
-
-Test Quality (Assertion Density): Audit generated tests to ensure they assert state/return values rather than just invoking functions without checking outputs.
-
-7) QA Procedures & CI/CD Integration.
-Impact-Based Test Execution: Integrate AI into your CI/CD pipeline to analyze git diffs and prioritize or execute only the tests affected by the changed code path, cutting down build times.
-
-Self-Healing UI Automation (With Audit Logs): Use AI-driven testing frameworks (like Playwright with AI plugins or Virtuoso) to automatically repair flaky CSS/XPath selectors when UI components update. Always require an automated Git log entry when a selector "heals."
-
-Human-in-the-Loop (HITL) Gatekeeping: Maintain a strict boundary: AI can generate test scripts, draft pull requests, and propose bug fixes, but human engineers must sign off on authorization logic, data boundaries, and business rules.
+10) **Default Stack, Build Packaging & Deploy Scripts:**
+- **Default programming languages** (unless overridden in the project addendum): **Rust** for memory-safe and performance-critical backend or systems code, **TypeScript** for web development, and **Python** for scripting and automation.
+- **Build and deploy scripts** (for projects that compile or deploy artifacts; adapt to wrap platform CLIs for managed hosts such as Firebase, or omit when a repo is a non-deployed utility):
+  - Create `compile.py` and `deploy.sh` in the project root by default.
+  - `compile.py` compiles and packages the release inside a gitignored project-root `builds/` folder (never OS root `/builds`), includes build metadata (date, short Git commit SHA, and file manifest), and copies the packaged output to the user's Downloads directory (`~/Downloads`, or `~/Descargas` on Spanish locales, resolved via `xdg-user-dir DOWNLOAD` when available) using the naming structure `YYYY-MM-DD-<project-name>(#)` (incrementing `#` per build on the same day). Always quote paths in shell commands because parentheses are shell metacharacters.
+  - `deploy.sh` transfers the packaged archive to the production server, extracts it into a new versioned release directory (respecting required asset/file order and permissions), verifies health, and atomically flips the `current` symlink (retaining previous releases for instant rollback), or runs the target platform's equivalent atomic deploy workflow.
 
 <!-- END:avolink-rules -->
 
